@@ -1,0 +1,396 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #2b1055, #000000);
+    color: white;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Título e Cabeçalho */
+header {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* =========================================
+   TELA DE VITÓRIA (Animações de Fim de Jogo)
+   ========================================= */
+#victory-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 10, 26, 0.95);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+    backdrop-filter: blur(10px);
+}
+
+.hidden-victory {
+    opacity: 0;
+    pointer-events: none;
+    display: none !important;
+}
+
+.winner-title {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: neonBlink 1s infinite alternate, zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.winner-avatar {
+    width: 250px;
+    height: 250px;
+    margin: 20px 0;
+    border-width: 8px;
+    border-color: #ffeb3b;
+    box-shadow: 0 0 50px rgba(255, 235, 59, 0.6);
+    /* O avatar entra quicando e depois fica flutuando */
+    animation: bounceIn 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards, float 2s infinite ease-in-out 1.5s;
+}
+
+#winner-name {
+    font-size: 50px;
+    color: #ffeb3b;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.8);
+    margin: 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+#winner-score {
+    font-size: 28px;
+    color: #00ff00;
+    margin-bottom: 40px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    background: #000;
+    padding: 10px 30px;
+    border-radius: 15px;
+    border: 2px solid #333;
+}
+
+#btn-restart {
+    padding: 15px 40px;
+    font-size: 22px;
+    font-weight: 900;
+    color: white;
+    background: linear-gradient(45deg, #4caf50, #2e7d32);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #1b5e20, 0 15px 20px rgba(0,0,0,0.4);
+    transition: all 0.2s;
+}
+
+#btn-restart:active {
+    transform: translateY(8px);
+    box-shadow: 0 0px 0 #1b5e20, 0 5px 10px rgba(0,0,0,0.4);
+}
+
+/* Animações Exclusivas da Tela de Vitória */
+@keyframes zoomIn {
+    from { transform: scale(0.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+/*Outras partes*/
+
+.neon-text {
+    font-size: 42px;
+    color: #fff;
+    text-shadow: 
+        0 0 10px #ff00de,
+        0 0 20px #ff00de,
+        0 0 40px #ff00de;
+    animation: neonBlink 1.5s infinite alternate;
+    margin-bottom: 10px;
+}
+
+.turn-box {
+    color: #fff;
+    background: linear-gradient(45deg, #ff9800, #ff5722);
+    padding: 8px 25px;
+    border-radius: 30px;
+    display: inline-block;
+    box-shadow: 0 5px 15px rgba(255, 87, 34, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+/* Palco */
+.stage {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 40px;
+    padding: 30px;
+    background: linear-gradient(to top, #1a1a2e, #16213e);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 0 50px rgba(0, 195, 255, 0.2), inset 0 -10px 20px rgba(0,0,0,0.8);
+    border-bottom: 5px solid #0f3460;
+}
+
+/* Equipes e Personagens */
+.team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.4s ease;
+    opacity: 0.6; /* Fica opaco quando não é o turno */
+    filter: grayscale(0.5);
+}
+
+.team.active {
+    opacity: 1;
+    filter: grayscale(0);
+    transform: scale(1.15) translateY(-10px);
+    z-index: 10;
+}
+
+.character-box {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.avatar {
+    width: 130px; /* Aumentei de 100px para 130px para dar mais destaque */
+    height: 130px;
+    border-radius: 50%; /* Deixa o fundo do avatar redondinho */
+    border: 4px solid #fff; /* Adiciona uma borda branca estilo figurinha */
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));
+    background-color: #fff;
+}
+
+.presenter-avatar {
+    width: 110px; /* O apresentador fica um pouquinho menor por estar mais atrás */
+    height: 110px;
+}
+
+.team-name {
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.team.active .avatar {
+    animation: float 2s infinite ease-in-out;
+}
+
+/* Placares estilo LED */
+.scoreboard {
+    background-color: #050505;
+    color: #00ff00;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 55px;
+    font-weight: bold;
+    width: 120px;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 4px solid #333;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: inset 0 0 15px rgba(0, 255, 0, 0.2), 0 10px 20px rgba(0,0,0,0.6);
+    user-select: none;
+    transition: transform 0.1s, background 0.2s;
+}
+
+.team.active .scoreboard {
+    box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.5), 0 0 25px rgba(0, 255, 0, 0.4);
+    border-color: #00ff00;
+}
+
+.scoreboard:active {
+    transform: scale(0.95);
+    background-color: #111;
+}
+
+.click-hint {
+    font-size: 12px;
+    color: #888;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Balcão do Apresentador */
+.center-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+}
+
+.presenter-box {
+    text-align: center;
+    margin-bottom: -20px;
+    z-index: 2;
+}
+
+.desk {
+    background: linear-gradient(180deg, #e056fd, #686de0);
+    padding: 30px 40px;
+    text-align: center;
+    border-radius: 15px 15px 5px 5px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.7), inset 0 5px 15px rgba(255,255,255,0.3);
+    position: relative;
+}
+
+.desk-detail {
+    position: absolute;
+    top: 10px;
+    left: 10%;
+    width: 80%;
+    height: 5px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 5px;
+}
+
+#btn-next {
+    padding: 15px 25px;
+    font-size: 18px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: white;
+    background: linear-gradient(45deg, #f11559, #ff5e62);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #880e4f, 0 15px 20px rgba(0,0,0,0.4);
+    transition: all 0.2s;
+    animation: attentionBounce 2s infinite;
+}
+
+#btn-next:active {
+    transform: translateY(8px);
+    box-shadow: 0 0px 0 #880e4f, 0 5px 10px rgba(0,0,0,0.4);
+    animation: none;
+}
+
+/* Painel de Perguntas */
+#question-panel {
+    background: linear-gradient(135deg, #ffffff, #f0f4f8);
+    color: #2c3e50;
+    width: 90%;
+    max-width: 700px;
+    margin-top: -30px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 0 5px rgba(255, 255, 255, 0.2);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Efeito elástico */
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    position: relative;
+    z-index: 20;
+}
+
+#question-panel.hidden {
+    opacity: 0;
+    transform: scale(0.5) translateY(-100px);
+    pointer-events: none;
+}
+
+.panel-header {
+    background: #111;
+    color: #ffeb3b;
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+}
+
+#question-text {
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 10px;
+}
+
+.option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 18px 25px;
+    margin: 12px 0;
+    font-size: 20px;
+    font-weight: bold;
+    background-color: #fff;
+    color: #333;
+    border: 3px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+}
+
+.option-btn:hover {
+    background-color: #f8fafc;
+    border-color: #3b82f6;
+    transform: translateX(10px);
+}
+
+.option-btn.correct {
+    background: linear-gradient(45deg, #11998e, #38ef7d) !important;
+    color: white;
+    border-color: #0f8654;
+    box-shadow: 0 0 20px rgba(56, 239, 125, 0.6);
+    transform: scale(1.02);
+}
+
+.option-btn.wrong {
+    background: linear-gradient(45deg, #cb2d3e, #ef473a) !important;
+    color: white;
+    border-color: #a01c2b;
+    transform: scale(0.98);
+}
+
+/* Animações Keyframes */
+@keyframes neonBlink {
+    0%, 100% { text-shadow: 0 0 10px #ff00de, 0 0 20px #ff00de, 0 0 40px #ff00de; }
+    50% { text-shadow: 0 0 5px #ff00de, 0 0 10px #ff00de, 0 0 20px #ff00de; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes attentionBounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
